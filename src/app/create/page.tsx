@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CreateNav } from "@/components/create/create-nav";
-import { SourceTabs, type Mode } from "@/components/create/source-tabs";
-import { TextInput } from "@/components/create/text-input";
-import { ImageUpload } from "@/components/create/image-upload";
-import { StylePanel } from "@/components/create/style-panel";
 import { EnergySlider } from "@/components/create/energy-slider";
 import { GenerateButton } from "@/components/create/generate-button";
+import { ImageUpload } from "@/components/create/image-upload";
 import { OutputPanel } from "@/components/create/output-panel";
+import { SongsList } from "@/components/create/songs-list";
+import { SourceTabs, type Mode } from "@/components/create/source-tabs";
+import { StylePanel } from "@/components/create/style-panel";
+import { TextInput } from "@/components/create/text-input";
+import { useState } from "react";
 
 export default function CreatePage() {
   const [mode, setMode] = useState<Mode>("text");
@@ -21,12 +22,7 @@ export default function CreatePage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generated, setGenerated] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-    };
-  }, [audioUrl]);
+  const [songsRefreshKey, setSongsRefreshKey] = useState(0);
 
   const toggleGenre = (genre: string) => {
     setSelectedGenres((prev) =>
@@ -69,10 +65,10 @@ export default function CreatePage() {
         }),
       });
       if (!res.ok) throw new Error(await res.text());
-      const blob = await res.blob();
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      setAudioUrl(URL.createObjectURL(blob));
+      const { url } = await res.json();
+      setAudioUrl(url);
       setGenerated(true);
+      setSongsRefreshKey((k) => k + 1);
     } catch (err) {
       console.error("Generation failed:", err);
     } finally {
@@ -116,8 +112,7 @@ export default function CreatePage() {
               className="text-[2.8rem] leading-none font-normal mb-3"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Create your{" "}
-              <em className="text-amber-400 italic">track</em>
+              Create your <em className="text-amber-400 italic">track</em>
             </h1>
             <p className="text-zinc-500 text-sm leading-relaxed">
               Describe your sound or let an image compose for you.
@@ -236,6 +231,22 @@ export default function CreatePage() {
               />
             </div>
           </div>
+        </div>
+
+        {/* Songs library */}
+        <div className="max-w-6xl mx-auto px-5 pb-16">
+          <div className="mb-5 flex items-center justify-between">
+            <h2
+              className="text-xl font-normal"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Your <em className="text-amber-400 italic">library</em>
+            </h2>
+            <span className="text-[10px] font-mono text-zinc-700 tracking-[0.15em] uppercase">
+              Recent tracks
+            </span>
+          </div>
+          <SongsList refreshKey={songsRefreshKey} />
         </div>
       </main>
 

@@ -18,7 +18,7 @@ export function TextInput({ value, onChange }: TextInputProps) {
         onChange={(e) => onChange(e.target.value)}
         placeholder="A melancholic jazz piano in a rainy city at 3am, slow tempo, subtle bass, heavy reverb…"
         rows={5}
-        maxLength={500}
+        maxLength={2500}
         className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-3.5 text-zinc-200 placeholder-zinc-700 text-[13px] leading-relaxed resize-none focus:outline-none focus:border-amber-400/30 focus:bg-amber-400/[0.015] transition-all duration-200"
       />
 
@@ -43,7 +43,7 @@ export function TextInput({ value, onChange }: TextInputProps) {
             value.length > 450 ? "text-amber-400" : "text-zinc-700"
           }`}
         >
-          {value.length}/500
+          {value.length}/2500
         </span>
       </div>
     </div>

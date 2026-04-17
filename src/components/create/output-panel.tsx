@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const EXAMPLE_PROMPTS = [
   "Midnight jazz cafe with rain on the windows",
@@ -47,7 +47,69 @@ export function OutputPanel({
   selectedMood,
 }: OutputPanelProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const rafRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [bars, setBars] = useState<number[]>(() =>
+    Array.from({ length: 80 }, (_, i) =>
+      Math.max(
+        3,
+        Math.min(
+          42,
+          20 + Math.sin(i * 0.7) * 12 + Math.sin(i * 0.3) * 8 + (i % 7) * 1.5,
+        ),
+      ),
+    ),
+  );
+
+  const setupAudioContext = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || sourceRef.current) return;
+    const ctx = new AudioContext();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    const source = ctx.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(ctx.destination);
+    audioCtxRef.current = ctx;
+    analyserRef.current = analyser;
+    sourceRef.current = source;
+  }, []);
+
+  const startAnimation = useCallback(() => {
+    const analyser = analyserRef.current;
+    if (!analyser) return;
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const tick = () => {
+      analyser.getByteFrequencyData(data);
+      const count = 80;
+      const step = Math.floor(data.length / count);
+      setBars(
+        Array.from({ length: count }, (_, i) => {
+          const val = data[i * step] ?? 0;
+          return Math.max(3, Math.min(42, 3 + (val / 255) * 39));
+        }),
+      );
+      if (audioRef.current) setCurrentTime(audioRef.current.currentTime);
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+  }, []);
+
+  const stopAnimation = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => stopAnimation();
+  }, [stopAnimation]);
 
   const trackName = prompt.trim() || imageFileName || "Untitled track";
   const tags = [...selectedGenres, selectedMood].filter(Boolean) as string[];
@@ -162,16 +224,15 @@ export function OutputPanel({
 
       {/* Waveform visualization */}
       <div className="flex items-center gap-px h-14 rounded-xl overflow-hidden bg-black/30 px-3">
-        {Array.from({ length: 80 }).map((_, i) => {
-          const h =
-            20 + Math.sin(i * 0.7) * 12 + Math.sin(i * 0.3) * 8 + (i % 7) * 1.5;
-          const played = i < 20;
+        {bars.map((h, i) => {
+          const played =
+            duration > 0 && i < Math.round((currentTime / duration) * 80);
           return (
             <div
               key={i}
-              className="flex-1 rounded-full"
+              className="flex-1 rounded-full transition-none"
               style={{
-                height: `${Math.max(3, Math.min(42, h))}px`,
+                height: `${h}px`,
                 background: played ? "#fbbf24" : "rgba(255,255,255,0.08)",
               }}
             />
@@ -183,8 +244,15 @@ export function OutputPanel({
       <audio
         ref={audioRef}
         src={audioUrl ?? undefined}
-        onEnded={() => setIsPlaying(false)}
+        onLoadedMetadata={() => setDuration(audioRef.current?.duration ?? 0)}
+        onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
+        onEnded={() => {
+          setIsPlaying(false);
+          stopAnimation();
+          setCurrentTime(0);
+        }}
         className="hidden"
+        crossOrigin="anonymous"
       />
       <div className="flex items-center gap-3">
         <button
@@ -192,9 +260,15 @@ export function OutputPanel({
             if (isPlaying) {
               audioRef.current?.pause();
               setIsPlaying(false);
+              stopAnimation();
             } else {
+              setupAudioContext();
+              if (audioCtxRef.current?.state === "suspended") {
+                audioCtxRef.current.resume();
+              }
               audioRef.current?.play();
               setIsPlaying(true);
+              startAnimation();
             }
           }}
           className="w-10 h-10 rounded-full bg-amber-400 text-black flex items-center justify-center hover:bg-amber-300 transition-colors shadow-md shadow-amber-400/25 shrink-0"
@@ -210,17 +284,27 @@ export function OutputPanel({
             </svg>
           )}
         </button>
-        <div className="flex-1 h-1 bg-white/[0.06] rounded-full relative overflow-hidden">
+        <div
+          className="flex-1 h-1 bg-white/[0.06] rounded-full relative overflow-hidden cursor-pointer"
+          onClick={(e) => {
+            if (!audioRef.current || !duration) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / rect.width;
+            audioRef.current.currentTime = ratio * duration;
+            setCurrentTime(audioRef.current.currentTime);
+          }}
+        >
           <div
             className="absolute left-0 top-0 h-full bg-amber-400 rounded-full"
             style={{
-              width: isPlaying ? "100%" : "0%",
-              transition: isPlaying ? "width 30s linear" : "width 0.3s ease",
+              width: duration > 0 ? `${(currentTime / duration) * 100}%` : "0%",
             }}
           />
         </div>
         <span className="text-[10px] font-mono text-zinc-700 shrink-0">
-          0:30
+          {duration > 0
+            ? `${Math.floor(duration / 60)}:${String(Math.floor(duration % 60)).padStart(2, "0")}`
+            : "--:--"}
         </span>
       </div>
 

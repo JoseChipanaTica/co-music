@@ -1,3 +1,5 @@
+"use client";
+
 import { LandingCta } from "@/components/ui/landing/landing-cta";
 import { LandingFeatures } from "@/components/ui/landing/landing-features";
 import { LandingFooter } from "@/components/ui/landing/landing-footer";

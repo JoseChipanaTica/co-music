@@ -1,4 +1,6 @@
+import { db, prompts, songs } from "@/libs/database";
 import { GoogleGenAI } from "@google/genai";
+import { put } from "@vercel/blob";
 import { NextRequest } from "next/server";
 
 const ai = new GoogleGenAI({
@@ -57,12 +59,43 @@ export async function POST(request: NextRequest) {
     }
 
     const audioBuffer = Buffer.from(audioPart.inlineData.data, "base64");
-    return new Response(audioBuffer, {
-      headers: {
-        "Content-Type": audioPart.inlineData.mimeType || "audio/mpeg",
-        "Content-Length": String(audioBuffer.length),
+    const mimeType = audioPart.inlineData.mimeType || "audio/mpeg";
+    const ext = mimeType.split("/")[1] ?? "mp3";
+    const filename = `songs/${crypto.randomUUID()}.${ext}`;
+
+    const blob = await put(filename, audioBuffer, {
+      access: "public",
+      contentType: mimeType,
+    });
+
+    const sourceType = image?.data ? "image" : "text";
+    const genreLabel = genres?.length ? genres.join(", ") : null;
+
+    const [song] = await db
+      .insert(songs)
+      .values({
+        title: musicPrompt.slice(0, 100),
+        sourceType,
+        audioUrl: blob.url,
+        genre: genreLabel,
+        mood: mood ?? null,
+      })
+      .returning();
+
+    await db.insert(prompts).values({
+      songId: song.id,
+      type: sourceType,
+      textInput: prompt?.trim() ?? null,
+      imageUrl: null,
+      lyriaParams: {
+        genres: genres ?? [],
+        mood: mood ?? null,
+        energy: energy ?? null,
+        resolvedPrompt: musicPrompt,
       },
     });
+
+    return Response.json({ url: blob.url, songId: song.id });
   } catch (error) {
     console.error("Error generating music:", error);
     return Response.json(
