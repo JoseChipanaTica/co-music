@@ -6,79 +6,34 @@ import { GenerateButton } from "@/components/create/generate-button";
 import { ImageUpload } from "@/components/create/image-upload";
 import { OutputPanel } from "@/components/create/output-panel";
 import { SongsList } from "@/components/create/songs-list";
-import { SourceTabs, type Mode } from "@/components/create/source-tabs";
+import { SourceTabs } from "@/components/create/source-tabs";
 import { StylePanel } from "@/components/create/style-panel";
 import { TextInput } from "@/components/create/text-input";
-import { useState } from "react";
+import { useMusicGenerator } from "@/hooks/use-music-generator";
 
 export default function CreatePage() {
-  const [mode, setMode] = useState<Mode>("text");
-  const [prompt, setPrompt] = useState("");
-  const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
-  const [energy, setEnergy] = useState(60);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [generated, setGenerated] = useState(false);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [songsRefreshKey, setSongsRefreshKey] = useState(0);
-
-  const toggleGenre = (genre: string) => {
-    setSelectedGenres((prev) =>
-      prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre],
-    );
-  };
-
-  const toggleMood = (mood: string) => {
-    setSelectedMood((prev) => (prev === mood ? null : mood));
-  };
-
-  const toBase64 = (file: File): Promise<string> =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve((reader.result as string).split(",")[1]);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-
-  const handleGenerate = async () => {
-    if (mode === "text" && !prompt.trim()) return;
-    if (mode === "image" && !imageFile) return;
-    setIsGenerating(true);
-    setGenerated(false);
-    try {
-      let imagePayload: { data: string; mimeType: string } | undefined;
-      if (mode === "image" && imageFile) {
-        const data = await toBase64(imageFile);
-        imagePayload = { data, mimeType: imageFile.type };
-      }
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          prompt,
-          genres: selectedGenres,
-          mood: selectedMood,
-          energy,
-          image: imagePayload,
-        }),
-      });
-      if (!res.ok) throw new Error(await res.text());
-      const { url } = await res.json();
-      setAudioUrl(url);
-      setGenerated(true);
-      setSongsRefreshKey((k) => k + 1);
-    } catch (err) {
-      console.error("Generation failed:", err);
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const canGenerate =
-    (mode === "text" && prompt.trim().length > 0) ||
-    (mode === "image" && imageFile !== null);
+  const {
+    mode,
+    setMode,
+    prompt,
+    setPrompt,
+    selectedGenres,
+    toggleGenre,
+    selectedMood,
+    toggleMood,
+    energy,
+    setEnergy,
+    imageFile,
+    imagePreview,
+    setImage,
+    clearImage,
+    isGenerating,
+    generated,
+    audioUrl,
+    songsRefreshKey,
+    canGenerate,
+    generate,
+  } = useMusicGenerator();
 
   return (
     <div
@@ -135,14 +90,8 @@ export default function CreatePage() {
                     <ImageUpload
                       imageFile={imageFile}
                       imagePreview={imagePreview}
-                      onFileChange={(file, preview) => {
-                        setImageFile(file);
-                        setImagePreview(preview);
-                      }}
-                      onClear={() => {
-                        setImageFile(null);
-                        setImagePreview(null);
-                      }}
+                      onFileChange={setImage}
+                      onClear={clearImage}
                     />
                   )}
                 </div>
@@ -193,7 +142,7 @@ export default function CreatePage() {
                 <GenerateButton
                   canGenerate={canGenerate}
                   isGenerating={isGenerating}
-                  onClick={handleGenerate}
+                  onClick={generate}
                 />
               </div>
             </div>

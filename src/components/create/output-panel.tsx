@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useAudioPlayer } from "@/hooks/use-audio-player";
+import { formatTime } from "@/utils/audio";
 
 const EXAMPLE_PROMPTS = [
   "Midnight jazz cafe with rain on the windows",
@@ -46,70 +47,18 @@ export function OutputPanel({
   selectedGenres,
   selectedMood,
 }: OutputPanelProps) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [bars, setBars] = useState<number[]>(() =>
-    Array.from({ length: 80 }, (_, i) =>
-      Math.max(
-        3,
-        Math.min(
-          42,
-          20 + Math.sin(i * 0.7) * 12 + Math.sin(i * 0.3) * 8 + (i % 7) * 1.5,
-        ),
-      ),
-    ),
-  );
-
-  const setupAudioContext = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio || sourceRef.current) return;
-    const ctx = new AudioContext();
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 256;
-    const source = ctx.createMediaElementSource(audio);
-    source.connect(analyser);
-    analyser.connect(ctx.destination);
-    audioCtxRef.current = ctx;
-    analyserRef.current = analyser;
-    sourceRef.current = source;
-  }, []);
-
-  const startAnimation = useCallback(() => {
-    const analyser = analyserRef.current;
-    if (!analyser) return;
-    const data = new Uint8Array(analyser.frequencyBinCount);
-    const tick = () => {
-      analyser.getByteFrequencyData(data);
-      const count = 80;
-      const step = Math.floor(data.length / count);
-      setBars(
-        Array.from({ length: count }, (_, i) => {
-          const val = data[i * step] ?? 0;
-          return Math.max(3, Math.min(42, 3 + (val / 255) * 39));
-        }),
-      );
-      if (audioRef.current) setCurrentTime(audioRef.current.currentTime);
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  const stopAnimation = useCallback(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => {
-    return () => stopAnimation();
-  }, [stopAnimation]);
+  const {
+    audioRef,
+    isPlaying,
+    currentTime,
+    duration,
+    bars,
+    toggle,
+    seek,
+    onLoadedMetadata,
+    onTimeUpdate,
+    onEnded,
+  } = useAudioPlayer(80, 42);
 
   const trackName = prompt.trim() || imageFileName || "Untitled track";
   const tags = [...selectedGenres, selectedMood].filter(Boolean) as string[];
@@ -244,33 +193,15 @@ export function OutputPanel({
       <audio
         ref={audioRef}
         src={audioUrl ?? undefined}
-        onLoadedMetadata={() => setDuration(audioRef.current?.duration ?? 0)}
-        onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
-        onEnded={() => {
-          setIsPlaying(false);
-          stopAnimation();
-          setCurrentTime(0);
-        }}
+        onLoadedMetadata={onLoadedMetadata}
+        onTimeUpdate={onTimeUpdate}
+        onEnded={onEnded}
         className="hidden"
         crossOrigin="anonymous"
       />
       <div className="flex items-center gap-3">
         <button
-          onClick={() => {
-            if (isPlaying) {
-              audioRef.current?.pause();
-              setIsPlaying(false);
-              stopAnimation();
-            } else {
-              setupAudioContext();
-              if (audioCtxRef.current?.state === "suspended") {
-                audioCtxRef.current.resume();
-              }
-              audioRef.current?.play();
-              setIsPlaying(true);
-              startAnimation();
-            }
-          }}
+          onClick={toggle}
           className="w-10 h-10 rounded-full bg-blue-400 text-black flex items-center justify-center hover:bg-blue-300 transition-colors shadow-md shadow-blue-400/25 shrink-0"
         >
           {isPlaying ? (
@@ -287,11 +218,8 @@ export function OutputPanel({
         <div
           className="flex-1 h-1 bg-white/[0.06] rounded-full relative overflow-hidden cursor-pointer"
           onClick={(e) => {
-            if (!audioRef.current || !duration) return;
             const rect = e.currentTarget.getBoundingClientRect();
-            const ratio = (e.clientX - rect.left) / rect.width;
-            audioRef.current.currentTime = ratio * duration;
-            setCurrentTime(audioRef.current.currentTime);
+            seek((e.clientX - rect.left) / rect.width);
           }}
         >
           <div
@@ -302,9 +230,7 @@ export function OutputPanel({
           />
         </div>
         <span className="text-[10px] font-mono text-zinc-700 shrink-0">
-          {duration > 0
-            ? `${Math.floor(duration / 60)}:${String(Math.floor(duration % 60)).padStart(2, "0")}`
-            : "--:--"}
+          {duration > 0 ? formatTime(duration) : "--:--"}
         </span>
       </div>
 

@@ -1,12 +1,10 @@
-import { db, songs } from "@/libs/database";
-import { desc } from "drizzle-orm";
+import { getRecentSongs } from "@/services/songs/songs.repository";
 
+/**
+ * GET /api/songs
+ * Returns the 50 most recently generated songs.
+ */
 export async function GET() {
-  const rows = await db
-    .select()
-    .from(songs)
-    .orderBy(desc(songs.createdAt))
-    .limit(50);
-
+  const rows = await getRecentSongs();
   return Response.json(rows);
 }

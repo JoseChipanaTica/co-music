@@ -1,125 +1,53 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useAudioPlayer } from "@/hooks/use-audio-player";
+import { useSongs } from "@/hooks/use-songs";
+import type { Song } from "@/types/music";
+import { formatDate, formatTime } from "@/utils/audio";
+import { useEffect, useState } from "react";
 
-interface Song {
-  id: string;
-  title: string;
-  sourceType: "text" | "image";
-  audioUrl: string;
-  genre: string | null;
-  mood: string | null;
-  createdAt: string;
-}
+// ─── SongRow ──────────────────────────────────────────────────────────────────
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleString(undefined, {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function formatTime(sec: number) {
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${String(s).padStart(2, "0")}`;
-}
-
-function SongRow({
-  song,
-  isActive,
-  onActivate,
-}: {
+interface SongRowProps {
   song: Song;
   isActive: boolean;
   onActivate: (id: string | null) => void;
-}) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [bars, setBars] = useState<number[]>(() =>
-    Array.from({ length: 40 }, (_, i) =>
-      Math.max(2, Math.min(28, 8 + Math.sin(i * 0.9) * 7 + (i % 5) * 1.2)),
-    ),
-  );
+}
 
-  const stopAnimation = useCallback(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-  }, []);
-
-  const startAnimation = useCallback(() => {
-    const analyser = analyserRef.current;
-    if (!analyser) return;
-    const data = new Uint8Array(analyser.frequencyBinCount);
-    const tick = () => {
-      analyser.getByteFrequencyData(data);
-      const count = 40;
-      const step = Math.floor(data.length / count);
-      setBars(
-        Array.from({ length: count }, (_, i) => {
-          const val = data[i * step] ?? 0;
-          return Math.max(2, Math.min(28, 2 + (val / 255) * 26));
-        }),
-      );
-      if (audioRef.current) setCurrentTime(audioRef.current.currentTime);
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  const setupAudioContext = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio || sourceRef.current) return;
-    const ctx = new AudioContext();
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 128;
-    const source = ctx.createMediaElementSource(audio);
-    source.connect(analyser);
-    analyser.connect(ctx.destination);
-    audioCtxRef.current = ctx;
-    analyserRef.current = analyser;
-    sourceRef.current = source;
-  }, []);
+function SongRow({ song, isActive, onActivate }: SongRowProps) {
+  const {
+    audioRef,
+    isPlaying,
+    currentTime,
+    duration,
+    bars,
+    play,
+    pause,
+    onLoadedMetadata,
+    onTimeUpdate,
+    onEnded: baseOnEnded,
+  } = useAudioPlayer(40, 28);
 
   // Pause when another track becomes active
   useEffect(() => {
     if (!isActive && isPlaying) {
-      audioRef.current?.pause();
-      setIsPlaying(false);
-      stopAnimation();
+      pause();
     }
-  }, [isActive, isPlaying, stopAnimation]);
-
-  useEffect(() => {
-    return () => stopAnimation();
-  }, [stopAnimation]);
+  }, [isActive, isPlaying, pause]);
 
   const handleToggle = () => {
     if (isPlaying) {
-      audioRef.current?.pause();
-      setIsPlaying(false);
-      stopAnimation();
+      pause();
       onActivate(null);
     } else {
       onActivate(song.id);
-      setupAudioContext();
-      if (audioCtxRef.current?.state === "suspended") {
-        audioCtxRef.current.resume();
-      }
-      audioRef.current?.play();
-      setIsPlaying(true);
-      startAnimation();
+      play();
     }
+  };
+
+  const handleEnded = () => {
+    baseOnEnded();
+    onActivate(null);
   };
 
   const tags = [song.genre, song.mood].filter(Boolean) as string[];
@@ -136,14 +64,9 @@ function SongRow({
         ref={audioRef}
         src={song.audioUrl}
         crossOrigin="anonymous"
-        onLoadedMetadata={() => setDuration(audioRef.current?.duration ?? 0)}
-        onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
-        onEnded={() => {
-          setIsPlaying(false);
-          stopAnimation();
-          setCurrentTime(0);
-          onActivate(null);
-        }}
+        onLoadedMetadata={onLoadedMetadata}
+        onTimeUpdate={onTimeUpdate}
+        onEnded={handleEnded}
         className="hidden"
       />
       <div className="flex items-center gap-3 px-4 py-3">
@@ -252,23 +175,15 @@ function SongRow({
   );
 }
 
+// ─── SongsList ────────────────────────────────────────────────────────────────
+
 interface SongsListProps {
   refreshKey: number;
 }
 
 export function SongsList({ refreshKey }: SongsListProps) {
-  const [songs, setSongs] = useState<Song[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { songs, loading } = useSongs(refreshKey);
   const [activeSongId, setActiveSongId] = useState<string | null>(null);
-
-  useEffect(() => {
-    setLoading(true);
-    fetch("/api/songs")
-      .then((r) => r.json())
-      .then((data) => setSongs(data))
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [refreshKey]);
 
   if (loading) {
     return (
@@ -300,7 +215,7 @@ export function SongsList({ refreshKey }: SongsListProps) {
           key={song.id}
           song={song}
           isActive={activeSongId === song.id}
-          onActivate={(id) => setActiveSongId(id)}
+          onActivate={setActiveSongId}
         />
       ))}
     </div>
