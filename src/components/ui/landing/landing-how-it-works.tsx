@@ -31,7 +31,7 @@ export function LandingHowItWorks() {
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <div className="mb-16">
-          <p className="text-xs text-amber-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-3">
+          <p className="text-xs text-blue-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-3">
             How it works
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tighter text-white leading-tight max-w-md">
@@ -57,8 +57,8 @@ export function LandingHowItWorks() {
                   <span className="text-2xl font-semibold font-mono text-white/20 leading-none">
                     {step.number}
                   </span>
-                  {/* Amber dot indicator */}
-                  <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-[#080808]" />
+                  {/* Blue dot indicator */}
+                  <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-blue-400 border-2 border-[#080808]" />
                 </div>
 
                 <div className="flex-1">

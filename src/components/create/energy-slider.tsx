@@ -36,7 +36,7 @@ export function EnergySlider({ value, onChange }: EnergySliderProps) {
           </div>
           <span className="text-[10px] font-mono text-zinc-700">Intense</span>
         </div>
-        <span className="text-[11px] font-mono text-amber-400 tabular-nums font-semibold w-9 text-right">
+        <span className="text-[11px] font-mono text-blue-400 tabular-nums font-semibold w-9 text-right">
           {value}%
         </span>
       </div>
@@ -49,7 +49,7 @@ export function EnergySlider({ value, onChange }: EnergySliderProps) {
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full h-1 appearance-none rounded-full cursor-pointer"
         style={{
-          background: `linear-gradient(to right, #fbbf24 ${value}%, rgba(255,255,255,0.06) ${value}%)`,
+          background: `linear-gradient(to right, #22409b ${value}%, rgba(255,255,255,0.06) ${value}%)`,
         }}
       />
     </div>

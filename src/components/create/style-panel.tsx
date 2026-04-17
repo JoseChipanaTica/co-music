@@ -40,7 +40,7 @@ export function StylePanel({
         <p className="text-[10px] font-mono text-zinc-600 tracking-[0.2em] uppercase mb-3 flex items-center gap-2">
           Genre
           {selectedGenres.length > 0 && (
-            <span className="text-amber-400/60">
+            <span className="text-blue-400/60">
               {selectedGenres.length} selected
             </span>
           )}
@@ -52,7 +52,7 @@ export function StylePanel({
               onClick={() => onToggleGenre(genre)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all duration-150 ${
                 selectedGenres.includes(genre)
-                  ? "bg-amber-400 text-black font-semibold shadow-sm shadow-amber-400/30"
+                  ? "bg-blue-400 text-black font-semibold shadow-sm shadow-blue-400/30"
                   : "bg-white/[0.04] text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.08] border border-white/[0.05] hover:border-white/[0.1]"
               }`}
             >

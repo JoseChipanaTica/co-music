@@ -85,34 +85,14 @@ export default function CreatePage() {
       className="min-h-screen bg-[#080808] text-zinc-100"
       style={{ fontFamily: "var(--font-geist-sans)" }}
     >
-      {/* Scanline texture */}
-      <div
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.007) 2px, rgba(255,255,255,0.007) 4px)",
-        }}
-      />
-      {/* Warm ambient glow */}
-      <div
-        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[320px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(245,158,11,0.05) 0%, transparent 70%)",
-        }}
-      />
-
       <CreateNav />
 
       <main className="relative z-10 pt-14">
         <div className="max-w-6xl mx-auto px-5 py-10">
           {/* Page heading */}
           <div className="mb-10">
-            <h1
-              className="text-[2.8rem] leading-none font-normal mb-3"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Create your <em className="text-amber-400 italic">track</em>
+            <h1 className="text-[2.8rem] leading-none font-mono mb-3">
+              Create your <span className="text-blue-400">track</span>
             </h1>
             <p className="text-zinc-500 text-sm leading-relaxed">
               Describe your sound or let an image compose for you.
@@ -126,7 +106,7 @@ export default function CreatePage() {
               {/* Step 01 — Source */}
               <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
                 <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
-                  <span className="text-[10px] font-mono text-amber-400/50 tracking-[0.2em]">
+                  <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                     01
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
@@ -141,7 +121,7 @@ export default function CreatePage() {
               {/* Step 02 — Input */}
               <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
                 <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
-                  <span className="text-[10px] font-mono text-amber-400/50 tracking-[0.2em]">
+                  <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                     02
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
@@ -171,14 +151,14 @@ export default function CreatePage() {
               {/* Step 03 — Style & Mood */}
               <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
                 <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
-                  <span className="text-[10px] font-mono text-amber-400/50 tracking-[0.2em]">
+                  <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                     03
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
                     Style & Mood
                   </span>
                   {(selectedGenres.length > 0 || selectedMood) && (
-                    <span className="ml-auto text-[10px] font-mono text-amber-400/50">
+                    <span className="ml-auto text-[10px] font-mono text-blue-400/50">
                       {selectedGenres.length + (selectedMood ? 1 : 0)} selected
                     </span>
                   )}
@@ -196,7 +176,7 @@ export default function CreatePage() {
               {/* Step 04 — Energy */}
               <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
                 <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
-                  <span className="text-[10px] font-mono text-amber-400/50 tracking-[0.2em]">
+                  <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                     04
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
@@ -236,11 +216,8 @@ export default function CreatePage() {
         {/* Songs library */}
         <div className="max-w-6xl mx-auto px-5 pb-16">
           <div className="mb-5 flex items-center justify-between">
-            <h2
-              className="text-xl font-normal"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Your <em className="text-amber-400 italic">library</em>
+            <h2 className="text-xl font-mono">
+              Your <span className="text-blue-400">library</span>
             </h2>
             <span className="text-[10px] font-mono text-zinc-700 tracking-[0.15em] uppercase">
               Recent tracks
@@ -249,31 +226,6 @@ export default function CreatePage() {
           <SongsList refreshKey={songsRefreshKey} />
         </div>
       </main>
-
-      <style>{`
-        input[type='range']::-webkit-slider-thumb {
-          -webkit-appearance: none;
-          width: 14px;
-          height: 14px;
-          border-radius: 50%;
-          background: #fbbf24;
-          cursor: pointer;
-          box-shadow: 0 0 0 3px rgba(251,191,36,0.15), 0 0 10px rgba(251,191,36,0.25);
-        }
-        input[type='range']::-moz-range-thumb {
-          width: 14px;
-          height: 14px;
-          border-radius: 50%;
-          background: #fbbf24;
-          cursor: pointer;
-          border: none;
-          box-shadow: 0 0 0 3px rgba(251,191,36,0.15), 0 0 10px rgba(251,191,36,0.25);
-        }
-        @keyframes bar-dance {
-          0%, 100% { transform: scaleY(1); }
-          50% { transform: scaleY(0.35); }
-        }
-      `}</style>
     </div>
   );
 }

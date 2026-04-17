@@ -10,7 +10,7 @@ export function LandingNav() {
           {LOGO_BARS.map((h, i) => (
             <div
               key={i}
-              className="w-[3px] bg-amber-400 rounded-full group-hover:opacity-70 transition-opacity duration-200"
+              className="w-[3px] bg-blue-400 rounded-full group-hover:opacity-70 transition-opacity duration-200"
               style={{ height: `${h * 2.5}px` }}
             />
           ))}
@@ -43,7 +43,7 @@ export function LandingNav() {
         </a>
         <Link
           href="/create"
-          className="px-4 py-2 rounded-full bg-amber-400 text-black text-sm font-semibold hover:bg-amber-300 transition-all hover:scale-105 active:scale-95 shadow-md shadow-amber-400/20"
+          className="px-4 py-2 rounded-full bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition-all hover:scale-105 active:scale-95 shadow-md shadow-blue-400/20"
         >
           Start creating
         </Link>

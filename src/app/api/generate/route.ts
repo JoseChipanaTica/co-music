@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     if (image?.data) {
       // Derive a music description from the image using Gemini Vision
       const visionResponse = await ai.models.generateContent({
-        model: "gemini-2.0-flash",
+        model: "gemini-3.1-flash-lite-preview",
         contents: [
           {
             role: "user",

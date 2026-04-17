@@ -34,7 +34,7 @@ export function GenerateButton({
       style={{ height: "52px" }}
       className={`w-full rounded-xl text-[11px] font-mono tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-3 ${
         canGenerate && !isGenerating
-          ? "bg-amber-400 text-black hover:bg-amber-300 shadow-lg shadow-amber-400/20 hover:shadow-amber-400/35 active:scale-[0.99]"
+          ? "bg-blue-400 text-black hover:bg-blue-300 shadow-lg shadow-blue-400/20 hover:shadow-blue-400/35 active:scale-[0.99]"
           : "bg-white/[0.04] text-zinc-700 cursor-not-allowed border border-white/[0.05]"
       }`}
     >

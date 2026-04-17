@@ -6,14 +6,14 @@ export function LandingCta() {
       <div className="max-w-5xl mx-auto">
         <div className="relative rounded-3xl bg-white/[0.03] border border-white/8 overflow-hidden px-10 py-16 text-center">
           {/* Glow */}
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full bg-amber-400/5 blur-[100px]" />
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full bg-blue-400/5 blur-[100px]" />
 
           {/* Decorative waveform */}
           <div className="flex items-end justify-center gap-[2px] h-10 mb-10 opacity-20">
             {Array.from({ length: 40 }, (_, i) => (
               <div
                 key={i}
-                className="w-1.5 rounded-full bg-amber-400"
+                className="w-1.5 rounded-full bg-blue-400"
                 style={{
                   height: `${
                     8 +
@@ -26,7 +26,7 @@ export function LandingCta() {
           </div>
 
           <div className="relative z-10">
-            <p className="text-xs text-amber-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-5">
+            <p className="text-xs text-blue-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-5">
               Free & open-source
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tighter text-white leading-tight mb-5">
@@ -40,7 +40,7 @@ export function LandingCta() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/create"
-                className="px-8 py-4 rounded-full bg-amber-400 text-black font-semibold hover:bg-amber-300 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-amber-400/25 text-base"
+                className="px-8 py-4 rounded-full bg-blue-400 text-black font-semibold hover:bg-blue-300 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-blue-400/25 text-base"
               >
                 Start creating — it&apos;s free
               </Link>

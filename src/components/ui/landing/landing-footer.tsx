@@ -20,7 +20,7 @@ export function LandingFooter() {
             {LOGO_BARS.map((h, i) => (
               <div
                 key={i}
-                className="w-[3px] bg-amber-400/50 rounded-full"
+                className="w-[3px] bg-blue-400/50 rounded-full"
                 style={{ height: `${h * 2.5}px` }}
               />
             ))}

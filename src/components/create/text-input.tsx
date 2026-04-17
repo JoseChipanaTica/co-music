@@ -19,7 +19,7 @@ export function TextInput({ value, onChange }: TextInputProps) {
         placeholder="A melancholic jazz piano in a rainy city at 3am, slow tempo, subtle bass, heavy reverb…"
         rows={5}
         maxLength={2500}
-        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-3.5 text-zinc-200 placeholder-zinc-700 text-[13px] leading-relaxed resize-none focus:outline-none focus:border-amber-400/30 focus:bg-amber-400/[0.015] transition-all duration-200"
+        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-3.5 text-zinc-200 placeholder-zinc-700 text-[13px] leading-relaxed resize-none focus:outline-none focus:border-blue-400/30 focus:bg-blue-400/[0.015] transition-all duration-200"
       />
 
       <div className="flex items-start justify-between gap-3">
@@ -40,7 +40,7 @@ export function TextInput({ value, onChange }: TextInputProps) {
         </div>
         <span
           className={`text-[10px] font-mono tabular-nums shrink-0 self-end ${
-            value.length > 450 ? "text-amber-400" : "text-zinc-700"
+            value.length > 450 ? "text-blue-400" : "text-zinc-700"
           }`}
         >
           {value.length}/2500

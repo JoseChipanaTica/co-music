@@ -47,7 +47,7 @@ export function ImageUpload({
       onClick={() => !imagePreview && fileInputRef.current?.click()}
       className={`relative rounded-xl border-2 border-dashed transition-all duration-200 overflow-hidden ${
         isDragging
-          ? "border-amber-400/50 bg-amber-400/[0.04]"
+          ? "border-blue-400/50 bg-blue-400/[0.04]"
           : imagePreview
             ? "border-white/10 cursor-default"
             : "border-white/[0.08] hover:border-white/20 bg-white/[0.01] hover:bg-white/[0.025] cursor-pointer"
@@ -87,7 +87,7 @@ export function ImageUpload({
           <div
             className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition-all duration-200 ${
               isDragging
-                ? "bg-amber-400/10 border-amber-400/30"
+                ? "bg-blue-400/10 border-blue-400/30"
                 : "bg-white/[0.04] border-white/[0.07]"
             }`}
           >
@@ -96,7 +96,7 @@ export function ImageUpload({
               height="20"
               viewBox="0 0 20 20"
               fill="none"
-              className={isDragging ? "text-amber-400" : "text-zinc-500"}
+              className={isDragging ? "text-blue-400" : "text-zinc-500"}
             >
               <path
                 d="M10 3v10M6 7l4-4 4 4M3 14v1a2 2 0 002 2h10a2 2 0 002-2v-1"
@@ -110,7 +110,7 @@ export function ImageUpload({
           <div className="text-center">
             <p className="text-zinc-400 text-sm">
               Drop an image, or{" "}
-              <span className="text-amber-400 underline underline-offset-2">
+              <span className="text-blue-400 underline underline-offset-2">
                 browse
               </span>
             </p>

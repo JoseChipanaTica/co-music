@@ -186,7 +186,7 @@ export function LandingFeatures() {
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <div className="mb-16">
-          <p className="text-xs text-amber-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-3">
+          <p className="text-xs text-blue-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-3">
             Features
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tighter text-white leading-tight max-w-lg">
@@ -202,7 +202,7 @@ export function LandingFeatures() {
               className="group bg-[#080808] p-8 hover:bg-white/[0.02] transition-colors duration-200"
             >
               <div className="flex items-start justify-between mb-5">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:text-amber-400 group-hover:border-amber-400/20 group-hover:bg-amber-400/5 transition-all duration-200">
+                <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:text-blue-400 group-hover:border-blue-400/20 group-hover:bg-blue-400/5 transition-all duration-200">
                   {f.icon}
                 </div>
                 <span className="text-xs font-mono text-zinc-700">

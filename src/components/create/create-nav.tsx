@@ -45,12 +45,6 @@ export function CreateNav() {
         <span className="text-[11px] tracking-[0.25em] uppercase font-mono text-zinc-500">
           CoMusic Studio
         </span>
-        <div className="flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 rounded px-2 py-0.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          <span className="text-[10px] font-mono text-red-400 tracking-widest">
-            REC
-          </span>
-        </div>
       </div>
 
       <div className="w-24" />

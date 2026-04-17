@@ -14,12 +14,12 @@ export function SourceTabs({ mode, onModeChange }: SourceTabsProps) {
           onClick={() => onModeChange(m)}
           className={`flex-1 py-3 text-[11px] font-mono tracking-[0.15em] uppercase transition-all duration-200 relative ${
             mode === m
-              ? "text-amber-400 bg-amber-400/[0.06]"
+              ? "text-blue-400 bg-blue-400/[0.06]"
               : "text-zinc-600 hover:text-zinc-400"
           } ${i === 0 ? "border-r border-white/[0.06]" : ""}`}
         >
           {mode === m && (
-            <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-amber-400 rounded-t-full" />
+            <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-blue-400 rounded-t-full" />
           )}
           {m === "text" ? (
             <span className="flex items-center justify-center gap-2">

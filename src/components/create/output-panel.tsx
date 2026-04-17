@@ -119,22 +119,22 @@ export function OutputPanel({
     return (
       <div className="flex flex-col items-center justify-center h-full min-h-[460px] gap-7 px-8 text-center">
         <div className="space-y-3 flex flex-col items-center">
-          <div className="w-16 h-16 rounded-3xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center">
+          <div className="w-16 h-16 rounded-3xl bg-blue-400/10 border border-blue-400/20 flex items-center justify-center">
             <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-              <path d="M7 16 L13 9 L13 23 Z" fill="#fbbf24" fillOpacity="0.9" />
-              <circle cx="20" cy="10" r="2" fill="#fbbf24" fillOpacity="0.5" />
+              <path d="M7 16 L13 9 L13 23 Z" fill="#60a5fa" fillOpacity="0.9" />
+              <circle cx="20" cy="10" r="2" fill="#60a5fa" fillOpacity="0.5" />
               <circle
                 cx="24.5"
                 cy="16"
                 r="2.5"
-                fill="#fbbf24"
+                fill="#60a5fa"
                 fillOpacity="0.3"
               />
               <circle
                 cx="20"
                 cy="22"
                 r="1.5"
-                fill="#fbbf24"
+                fill="#60a5fa"
                 fillOpacity="0.5"
               />
             </svg>
@@ -271,7 +271,7 @@ export function OutputPanel({
               startAnimation();
             }
           }}
-          className="w-10 h-10 rounded-full bg-amber-400 text-black flex items-center justify-center hover:bg-amber-300 transition-colors shadow-md shadow-amber-400/25 shrink-0"
+          className="w-10 h-10 rounded-full bg-blue-400 text-black flex items-center justify-center hover:bg-blue-300 transition-colors shadow-md shadow-blue-400/25 shrink-0"
         >
           {isPlaying ? (
             <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor">
@@ -295,7 +295,7 @@ export function OutputPanel({
           }}
         >
           <div
-            className="absolute left-0 top-0 h-full bg-amber-400 rounded-full"
+            className="absolute left-0 top-0 h-full bg-blue-400 rounded-full"
             style={{
               width: duration > 0 ? `${(currentTime / duration) * 100}%` : "0%",
             }}

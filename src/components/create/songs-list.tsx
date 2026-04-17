@@ -128,7 +128,7 @@ function SongRow({
     <div
       className={`group rounded-xl border transition-colors ${
         isActive
-          ? "border-amber-400/25 bg-amber-400/[0.04]"
+          ? "border-blue-400/25 bg-blue-400/[0.04]"
           : "border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.035]"
       }`}
     >
@@ -152,8 +152,8 @@ function SongRow({
           onClick={handleToggle}
           className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
             isPlaying
-              ? "bg-amber-400 text-black"
-              : "bg-white/[0.07] text-zinc-400 hover:bg-amber-400/20 hover:text-amber-400"
+              ? "bg-blue-400 text-black"
+              : "bg-white/[0.07] text-zinc-400 hover:bg-blue-400/20 hover:text-blue-400"
           }`}
         >
           {isPlaying ? (
@@ -241,7 +241,7 @@ function SongRow({
           }}
         >
           <div
-            className="h-full bg-amber-400 rounded-full"
+            className="h-full bg-blue-400 rounded-full"
             style={{
               width: duration > 0 ? `${(currentTime / duration) * 100}%` : "0%",
             }}

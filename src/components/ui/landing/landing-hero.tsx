@@ -21,15 +21,15 @@ export function LandingHero() {
         style={{ backgroundImage: NOISE_BG, backgroundSize: "128px 128px" }}
       />
 
-      {/* Amber glow */}
-      <div className="pointer-events-none absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] rounded-full bg-amber-400/5 blur-[160px]" />
+      {/* Blue glow */}
+      <div className="pointer-events-none absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] rounded-full bg-blue-400/5 blur-[160px]" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center">
         {/* Badge */}
         <div className="flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/8">
-          <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          <span className="text-xs text-amber-400/80 uppercase tracking-[0.2em] font-mono font-medium">
+          <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+          <span className="text-xs text-blue-400/80 uppercase tracking-[0.2em] font-mono font-medium">
             Powered by Google Lyria
           </span>
         </div>
@@ -38,7 +38,7 @@ export function LandingHero() {
         <h1 className="text-[clamp(3rem,9vw,88px)] font-semibold tracking-tighter text-white leading-[0.92] mb-7 max-w-3xl">
           Turn{" "}
           <em
-            className="text-amber-400 not-italic"
+            className="text-blue-400 not-italic"
             style={{
               fontFamily: "var(--font-playfair)",
               fontStyle: "italic",
@@ -60,7 +60,7 @@ export function LandingHero() {
         <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
           <Link
             href="/create"
-            className="px-7 py-3.5 rounded-full bg-amber-400 text-black font-semibold hover:bg-amber-300 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-amber-400/25 text-base"
+            className="px-7 py-3.5 rounded-full bg-blue-400 text-black font-semibold hover:bg-blue-300 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-blue-400/25 text-base"
           >
             Start creating
           </Link>
@@ -85,7 +85,7 @@ export function LandingHero() {
               style={{
                 height: `${bar.height}px`,
                 background:
-                  "linear-gradient(to top, rgba(251,191,36,0.15), rgba(251,191,36,0.55))",
+                  "linear-gradient(to top, rgba(96,165,250,0.15), rgba(96,165,250,0.55))",
                 animation: "bar-dance 1.4s ease-in-out infinite",
                 animationDelay: `${bar.delay}s`,
               }}
