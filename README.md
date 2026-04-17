@@ -31,7 +31,6 @@ An open-source platform for AI-powered music generation. CoMusic lets users crea
 | 🔜 Planned | Image-to-music generation           |
 | 🔜 Planned | Built-in audio player with waveform |
 | 🔜 Planned | Download as MP3 / WAV               |
-| 🔜 Planned | User authentication & song library  |
 | 💡 Future  | Style presets and genre selector    |
 | 💡 Future  | Prompt history and favorites        |
 | 💡 Future  | Shareable song links                |
