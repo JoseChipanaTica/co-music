@@ -4,6 +4,7 @@ import { useAudioPlayer } from "@/hooks/use-audio-player";
 import { useSongs } from "@/hooks/use-songs";
 import type { Song } from "@/types/music";
 import { formatDate, formatTime } from "@/utils/audio";
+import { downloadFromUrl } from "@/utils/file";
 import { useEffect, useState } from "react";
 
 // ─── SongRow ──────────────────────────────────────────────────────────────────
@@ -134,10 +135,12 @@ function SongRow({ song, isActive, onActivate }: SongRowProps) {
         </span>
 
         {/* Download */}
-        <a
-          href={song.audioUrl}
-          download
-          onClick={(e) => e.stopPropagation()}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            downloadFromUrl(song.audioUrl, `track-${song.id}.mp3`);
+          }}
           className="opacity-0 group-hover:opacity-100 transition-opacity w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] flex items-center justify-center text-zinc-500 hover:text-zinc-300 shrink-0"
         >
           <svg width="10" height="10" viewBox="0 0 13 13" fill="none">
@@ -149,7 +152,7 @@ function SongRow({ song, isActive, onActivate }: SongRowProps) {
               strokeLinejoin="round"
             />
           </svg>
-        </a>
+        </button>
       </div>
 
       {/* Progress bar */}

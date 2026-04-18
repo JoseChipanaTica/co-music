@@ -2,6 +2,7 @@
 
 import { useAudioPlayer } from "@/hooks/use-audio-player";
 import { formatTime } from "@/utils/audio";
+import { downloadFromUrl } from "@/utils/file";
 
 const EXAMPLE_PROMPTS = [
   "Midnight jazz cafe with rain on the windows",
@@ -153,9 +154,9 @@ export function OutputPanel({
             </p>
           )}
         </div>
-        <a
-          href={audioUrl ?? "#"}
-          download="track.mp3"
+        <button
+          type="button"
+          onClick={() => downloadFromUrl(audioUrl ?? "", "track.mp3")}
           className="h-8 px-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] transition-colors flex items-center gap-1.5 text-zinc-400 hover:text-white text-[11px] font-mono shrink-0 border border-white/[0.06]"
         >
           <svg width="11" height="11" viewBox="0 0 13 13" fill="none">
@@ -168,7 +169,7 @@ export function OutputPanel({
             />
           </svg>
           Export
-        </a>
+        </button>
       </div>
 
       {/* Waveform visualization */}

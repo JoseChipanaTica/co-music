@@ -32,6 +32,12 @@ export function LandingNav() {
         >
           GitHub
         </a>
+        <Link
+          href="/studio"
+          className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-500 to-blue-500 text-white transition-all hover:scale-[1.03] active:scale-[0.98] shadow-md shadow-violet-500/20"
+        >
+          Studio
+        </Link>
       </div>
     </nav>
   );
