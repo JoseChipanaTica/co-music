@@ -1,6 +1,11 @@
 "use client";
 
-import type { GenerateRequest, GenerateResult, Mode } from "@/types/music";
+import type {
+  Duration,
+  GenerateRequest,
+  GenerateResult,
+  Mode,
+} from "@/types/music";
 import { toBase64 } from "@/utils/file";
 import { useState } from "react";
 
@@ -10,6 +15,7 @@ export interface MusicGeneratorState {
   selectedGenres: string[];
   selectedMood: string | null;
   energy: number;
+  duration: Duration;
   imageFile: File | null;
   imagePreview: string | null;
   apiKey: string;
@@ -26,6 +32,7 @@ export interface MusicGeneratorActions {
   toggleGenre: (genre: string) => void;
   toggleMood: (mood: string) => void;
   setEnergy: (energy: number) => void;
+  setDuration: (duration: Duration) => void;
   setImage: (file: File, preview: string) => void;
   clearImage: () => void;
   setApiKey: (key: string) => void;
@@ -46,6 +53,7 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [energy, setEnergy] = useState(60);
+  const [duration, setDuration] = useState<Duration>("30s");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [apiKey, setApiKey] = useState("");
@@ -96,6 +104,7 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
         genres: selectedGenres,
         mood: selectedMood,
         energy,
+        duration,
         image: imagePayload,
         ...(apiKey.trim() && { apiKey: apiKey.trim() }),
       };
@@ -130,6 +139,8 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
     toggleMood,
     energy,
     setEnergy,
+    duration,
+    setDuration,
     imageFile,
     imagePreview,
     setImage,

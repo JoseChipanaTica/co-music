@@ -33,7 +33,10 @@ export async function generateMusic(
 
   const ai = getAiClient(request.apiKey);
   const response = await ai.models.generateContent({
-    model: "lyria-3-pro-preview",
+    model:
+      request.duration === "full"
+        ? "lyria-3-pro-preview"
+        : "lyria-3-clip-preview",
     contents: musicPrompt,
   });
 

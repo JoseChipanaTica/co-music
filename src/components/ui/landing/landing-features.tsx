@@ -177,16 +177,55 @@ const FEATURES = [
   },
 ];
 
+const FEATURE_ACCENTS = [
+  {
+    text: "#a78bfa",
+    bg: "rgba(167,139,250,0.07)",
+    border: "rgba(167,139,250,0.2)",
+    label: "rgba(167,139,250,0.5)",
+  }, // violet
+  {
+    text: "#22d3ee",
+    bg: "rgba(34,211,238,0.07)",
+    border: "rgba(34,211,238,0.2)",
+    label: "rgba(34,211,238,0.5)",
+  }, // cyan
+  {
+    text: "#fbbf24",
+    bg: "rgba(251,191,36,0.07)",
+    border: "rgba(251,191,36,0.2)",
+    label: "rgba(251,191,36,0.5)",
+  }, // amber
+  {
+    text: "#e879f9",
+    bg: "rgba(232,121,249,0.07)",
+    border: "rgba(232,121,249,0.2)",
+    label: "rgba(232,121,249,0.5)",
+  }, // fuchsia
+  {
+    text: "#34d399",
+    bg: "rgba(52,211,153,0.07)",
+    border: "rgba(52,211,153,0.2)",
+    label: "rgba(52,211,153,0.5)",
+  }, // emerald
+  {
+    text: "#fb7185",
+    bg: "rgba(251,113,133,0.07)",
+    border: "rgba(251,113,133,0.2)",
+    label: "rgba(251,113,133,0.5)",
+  }, // rose
+];
+
 export function LandingFeatures() {
   return (
     <section
       id="features"
-      className="relative bg-[#080808] px-6 py-28 border-t border-white/5"
+      className="relative bg-[#080808] px-6 py-28 border-t border-violet-400/[0.07]"
     >
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <div className="mb-16">
-          <p className="text-xs text-blue-400/70 uppercase tracking-[0.2em] font-mono font-medium mb-3">
+          <p className="text-xs uppercase tracking-[0.2em] font-mono font-medium mb-3 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent inline-block">
             Features
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tighter text-white leading-tight max-w-lg">
@@ -195,28 +234,41 @@ export function LandingFeatures() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5">
-          {FEATURES.map((f) => (
-            <div
-              key={f.label}
-              className="group bg-[#080808] p-8 hover:bg-white/[0.02] transition-colors duration-200"
-            >
-              <div className="flex items-start justify-between mb-5">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:text-blue-400 group-hover:border-blue-400/20 group-hover:bg-blue-400/5 transition-all duration-200">
-                  {f.icon}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.06]">
+          {FEATURES.map((f, i) => {
+            const accent = FEATURE_ACCENTS[i % FEATURE_ACCENTS.length];
+            return (
+              <div
+                key={f.label}
+                className="group bg-[#080808] p-8 hover:bg-white/[0.025] transition-colors duration-200"
+              >
+                <div className="flex items-start justify-between mb-5">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300"
+                    style={{
+                      color: accent.text,
+                      background: accent.bg,
+                      border: `1px solid ${accent.border}`,
+                    }}
+                  >
+                    {f.icon}
+                  </div>
+                  <span
+                    className="text-xs font-mono"
+                    style={{ color: accent.label }}
+                  >
+                    {f.label}
+                  </span>
                 </div>
-                <span className="text-xs font-mono text-zinc-700">
-                  {f.label}
-                </span>
+                <h3 className="text-white font-semibold text-base mb-2 tracking-tight">
+                  {f.title}
+                </h3>
+                <p className="text-zinc-500 text-sm leading-relaxed">
+                  {f.description}
+                </p>
               </div>
-              <h3 className="text-white font-semibold text-base mb-2 tracking-tight">
-                {f.title}
-              </h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">
-                {f.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { CreateNav } from "@/components/create/create-nav";
+import { DurationPicker } from "@/components/create/duration-picker";
 import { EnergySlider } from "@/components/create/energy-slider";
 import { GenerateButton } from "@/components/create/generate-button";
 import { ImageUpload } from "@/components/create/image-upload";
@@ -23,6 +24,8 @@ export default function CreatePage() {
     toggleMood,
     energy,
     setEnergy,
+    duration,
+    setDuration,
     imageFile,
     imagePreview,
     setImage,
@@ -134,6 +137,21 @@ export default function CreatePage() {
                 </div>
                 <div className="p-4">
                   <EnergySlider value={energy} onChange={setEnergy} />
+                </div>
+              </section>
+
+              {/* Step 05 — Duration */}
+              <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
+                <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
+                  <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
+                    05
+                  </span>
+                  <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                    Duration
+                  </span>
+                </div>
+                <div className="p-4">
+                  <DurationPicker value={duration} onChange={setDuration} />
                 </div>
               </section>
 

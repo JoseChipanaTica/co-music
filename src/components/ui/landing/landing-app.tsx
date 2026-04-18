@@ -1,6 +1,7 @@
 "use client";
 
 import { ApiKeyInput } from "@/components/create/api-key-input";
+import { DurationPicker } from "@/components/create/duration-picker";
 import { EnergySlider } from "@/components/create/energy-slider";
 import { GenerateButton } from "@/components/create/generate-button";
 import { ImageUpload } from "@/components/create/image-upload";
@@ -22,6 +23,8 @@ export function LandingApp() {
     toggleMood,
     energy,
     setEnergy,
+    duration,
+    setDuration,
     imageFile,
     imagePreview,
     setImage,
@@ -31,15 +34,16 @@ export function LandingApp() {
     isGenerating,
     generated,
     audioUrl,
-    songsRefreshKey,
     canGenerate,
     generate,
   } = useMusicGenerator();
 
   return (
-    <section id="create" className="">
+    <section
+      id="create"
+      className="relative bg-[#080808] px-6 py-28 border-y border-white/5 "
+    >
       {/* Ambient glow */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-blue-400/5 blur-[160px]" />
 
       <div className="relative max-w-6xl mx-auto">
         {/* Heading */}
@@ -50,7 +54,7 @@ export function LandingApp() {
           <h2 className="text-[2.6rem] leading-none font-mono mb-3">
             Create your <span className="text-blue-400">track</span>
           </h2>
-          <p className="text-zinc-500 text-sm leading-relaxed max-w-sm">
+          <p className="text-white text-sm leading-relaxed max-w-sm">
             Describe your sound or let an image compose for you.
           </p>
         </div>
@@ -65,7 +69,7 @@ export function LandingApp() {
                 <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                   00
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
                   API Key
                 </span>
               </div>
@@ -80,7 +84,7 @@ export function LandingApp() {
                 <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                   01
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
                   Source
                 </span>
               </div>
@@ -95,7 +99,7 @@ export function LandingApp() {
                 <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                   02
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
                   {mode === "text" ? "Describe your sound" : "Upload image"}
                 </span>
               </div>
@@ -119,7 +123,7 @@ export function LandingApp() {
                 <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                   03
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
                   Style &amp; Mood
                 </span>
                 {(selectedGenres.length > 0 || selectedMood) && (
@@ -144,12 +148,27 @@ export function LandingApp() {
                 <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
                   04
                 </span>
-                <span className="text-[11px] font-mono text-zinc-500 tracking-[0.15em] uppercase">
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
                   Energy Level
                 </span>
               </div>
               <div className="p-4">
                 <EnergySlider value={energy} onChange={setEnergy} />
+              </div>
+            </section>
+
+            {/* Step 05 — Duration */}
+            <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] overflow-hidden">
+              <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.05]">
+                <span className="text-[10px] font-mono text-blue-400/50 tracking-[0.2em]">
+                  05
+                </span>
+                <span className="text-[11px] font-mono text-white tracking-[0.15em] uppercase">
+                  Duration
+                </span>
+              </div>
+              <div className="p-4">
+                <DurationPicker value={duration} onChange={setDuration} />
               </div>
             </section>
 

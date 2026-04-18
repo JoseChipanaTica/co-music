@@ -53,11 +53,10 @@ export function LandingHowItWorks() {
 
               <div className="relative z-10 flex lg:flex-col gap-6 lg:gap-5 p-6 lg:p-8 lg:pr-12">
                 {/* Number badge */}
-                <div className="shrink-0 w-16 h-16 rounded-2xl bg-[#0f0f0f] border border-white/8 flex items-center justify-center relative">
-                  <span className="text-2xl font-semibold font-mono text-white/20 leading-none">
+                <div className="shrink-0 w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/8 flex items-center justify-center relative">
+                  <span className="text-2xl font-semibold font-mono text-blue-400/60 leading-none">
                     {step.number}
                   </span>
-                  {/* Blue dot indicator */}
                   <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-blue-400 border-2 border-[#080808]" />
                 </div>
 
@@ -68,7 +67,7 @@ export function LandingHowItWorks() {
                   <p className="text-zinc-500 text-sm leading-relaxed mb-3">
                     {step.description}
                   </p>
-                  <p className="text-xs font-mono text-zinc-700 bg-white/[0.03] border border-white/5 rounded-lg px-3 py-2 inline-block">
+                  <p className="text-xs font-mono text-zinc-600 bg-white/[0.03] border border-white/5 rounded-lg px-3 py-2 inline-block">
                     {step.detail}
                   </p>
                 </div>

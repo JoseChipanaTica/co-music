@@ -9,7 +9,7 @@ const FOOTER_LINKS = [
 
 export function LandingFooter() {
   return (
-    <footer className="bg-[#080808] border-t border-white/5 px-8 py-10">
+    <footer className="bg-[#080808] px-8 py-10 relative">
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Logo */}
         <div className="flex items-center gap-2.5">

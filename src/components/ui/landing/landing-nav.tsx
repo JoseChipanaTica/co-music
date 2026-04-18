@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function LandingNav() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 border-b border-white/5 bg-[#080808]/80 backdrop-blur-md">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 border-b border-violet-400/[0.07] bg-[#080808]/80 backdrop-blur-md">
       <Link href="/" className="flex items-center gap-2.5 group">
         <Logo />
         <span className="text-white font-semibold text-base tracking-tight">

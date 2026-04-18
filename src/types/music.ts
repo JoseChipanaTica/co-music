@@ -12,6 +12,11 @@ export interface ImagePayload {
   mimeType: string;
 }
 
+// ─── Domain: Duration ──────────────────────────────────────────────────────────
+
+/** "30s" = ~30-second clip · "full" = complete song (~3 min) */
+export type Duration = "30s" | "full";
+
 // ─── Domain: Generation ────────────────────────────────────────────────────────
 
 export interface GenerateRequest {
@@ -19,6 +24,7 @@ export interface GenerateRequest {
   genres?: string[];
   mood?: string | null;
   energy?: number;
+  duration?: Duration;
   image?: ImagePayload;
   /** User-supplied Gemini API key; overrides the server env var when provided */
   apiKey?: string;
