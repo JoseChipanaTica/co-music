@@ -12,6 +12,7 @@ export interface MusicGeneratorState {
   energy: number;
   imageFile: File | null;
   imagePreview: string | null;
+  apiKey: string;
   isGenerating: boolean;
   generated: boolean;
   audioUrl: string | null;
@@ -27,6 +28,7 @@ export interface MusicGeneratorActions {
   setEnergy: (energy: number) => void;
   setImage: (file: File, preview: string) => void;
   clearImage: () => void;
+  setApiKey: (key: string) => void;
   generate: () => Promise<void>;
 }
 
@@ -46,6 +48,7 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
   const [energy, setEnergy] = useState(60);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [apiKey, setApiKey] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [generated, setGenerated] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -94,6 +97,7 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
         mood: selectedMood,
         energy,
         image: imagePayload,
+        ...(apiKey.trim() && { apiKey: apiKey.trim() }),
       };
 
       const res = await fetch("/api/generate", {
@@ -130,6 +134,8 @@ export function useMusicGenerator(): UseMusicGeneratorResult {
     imagePreview,
     setImage,
     clearImage,
+    apiKey,
+    setApiKey,
     isGenerating,
     generated,
     audioUrl,

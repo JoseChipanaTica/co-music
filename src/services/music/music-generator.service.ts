@@ -31,7 +31,7 @@ export async function generateMusic(
       ? await buildImagePrompt(request.image!, request)
       : buildTextPrompt(request);
 
-  const ai = getAiClient();
+  const ai = getAiClient(request.apiKey);
   const response = await ai.models.generateContent({
     model: "lyria-3-pro-preview",
     contents: musicPrompt,

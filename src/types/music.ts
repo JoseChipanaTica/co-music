@@ -20,6 +20,8 @@ export interface GenerateRequest {
   mood?: string | null;
   energy?: number;
   image?: ImagePayload;
+  /** User-supplied Gemini API key; overrides the server env var when provided */
+  apiKey?: string;
 }
 
 export interface GenerateResult {

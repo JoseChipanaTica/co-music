@@ -1,12 +1,9 @@
-const LOGO_BARS = [3, 6, 4, 8, 5, 7, 3, 5];
+import { Logo } from "@/components/logo";
 
 const FOOTER_LINKS = [
   { label: "GitHub", href: "https://github.com", external: true },
-  { label: "Create", href: "/create", external: false },
   {
-    label: "MIT License",
-    href: "https://opensource.org/licenses/MIT",
-    external: true,
+    label: "© 2026 CoMusic",
   },
 ];
 
@@ -16,15 +13,7 @@ export function LandingFooter() {
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Logo */}
         <div className="flex items-center gap-2.5">
-          <div className="flex items-end gap-[2px] h-5">
-            {LOGO_BARS.map((h, i) => (
-              <div
-                key={i}
-                className="w-[3px] bg-blue-400/50 rounded-full"
-                style={{ height: `${h * 2.5}px` }}
-              />
-            ))}
-          </div>
+          <Logo />
           <span className="text-zinc-500 font-semibold text-sm tracking-tight">
             CoMusic
           </span>
