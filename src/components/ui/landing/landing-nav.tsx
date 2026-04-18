@@ -1,20 +1,11 @@
+import { Logo } from "@/components/logo";
 import Link from "next/link";
-
-const LOGO_BARS = [3, 6, 4, 8, 5, 7, 3, 5];
 
 export function LandingNav() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 border-b border-white/5 bg-[#080808]/80 backdrop-blur-md">
       <Link href="/" className="flex items-center gap-2.5 group">
-        <div className="flex items-end gap-[2px] h-5">
-          {LOGO_BARS.map((h, i) => (
-            <div
-              key={i}
-              className="w-[3px] bg-blue-400 rounded-full group-hover:opacity-70 transition-opacity duration-200"
-              style={{ height: `${h * 2.5}px` }}
-            />
-          ))}
-        </div>
+        <Logo />
         <span className="text-white font-semibold text-base tracking-tight">
           CoMusic
         </span>

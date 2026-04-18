@@ -3,11 +3,13 @@
 import Link from "next/link";
 
 const WAVEFORM_BARS = Array.from({ length: 80 }, (_, i) => ({
-  height: Math.max(
-    6,
-    Math.abs(Math.sin(i * 0.57) * 44) + Math.abs(Math.cos(i * 0.29) * 18) + 6,
+  height: parseFloat(
+    Math.max(
+      6,
+      Math.abs(Math.sin(i * 0.57) * 44) + Math.abs(Math.cos(i * 0.29) * 18) + 6,
+    ).toFixed(4),
   ),
-  delay: (i * 0.042) % 1.4,
+  delay: parseFloat(((i * 0.042) % 1.4).toFixed(4)),
 }));
 
 const NOISE_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
@@ -29,7 +31,7 @@ export function LandingHero() {
         {/* Badge */}
         <div className="flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/8">
           <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-          <span className="text-xs text-blue-400/80 uppercase tracking-[0.2em] font-mono font-medium">
+          <span className="text-xs uppercase tracking-[0.2em] font-mono font-medium">
             Powered by Google Lyria
           </span>
         </div>
@@ -40,7 +42,6 @@ export function LandingHero() {
           <em
             className="text-blue-400 not-italic"
             style={{
-              fontFamily: "var(--font-playfair)",
               fontStyle: "italic",
             }}
           >
@@ -84,9 +85,12 @@ export function LandingHero() {
               className="flex-1 rounded-t-full origin-bottom"
               style={{
                 height: `${bar.height}px`,
-                background:
-                  "linear-gradient(to top, rgba(96,165,250,0.15), rgba(96,165,250,0.55))",
-                animation: "bar-dance 1.4s ease-in-out infinite",
+                backgroundImage:
+                  "linear-gradient(to top, rgba(74, 21, 198, 0.15), rgba(96,165,250,0.55))",
+                animationName: "bar-dance",
+                animationDuration: "1.4s",
+                animationTimingFunction: "ease-in-out",
+                animationIterationCount: "infinite",
                 animationDelay: `${bar.delay}s`,
               }}
             />

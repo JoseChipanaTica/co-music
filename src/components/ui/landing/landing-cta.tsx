@@ -15,11 +15,13 @@ export function LandingCta() {
                 key={i}
                 className="w-1.5 rounded-full bg-blue-400"
                 style={{
-                  height: `${
-                    8 +
-                    Math.abs(Math.sin(i * 0.6) * 22) +
-                    Math.abs(Math.cos(i * 0.35) * 10)
-                  }px`,
+                  height: `${parseFloat(
+                    (
+                      8 +
+                      Math.abs(Math.sin(i * 0.6) * 22) +
+                      Math.abs(Math.cos(i * 0.35) * 10)
+                    ).toFixed(4),
+                  )}px`,
                 }}
               />
             ))}
