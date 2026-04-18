@@ -32,12 +32,6 @@ export function LandingNav() {
         >
           GitHub
         </a>
-        <Link
-          href="/create"
-          className="px-4 py-2 rounded-full bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition-all hover:scale-105 active:scale-95 shadow-md shadow-blue-400/20"
-        >
-          Start creating
-        </Link>
       </div>
     </nav>
   );
